@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div class="controls">
+        <button id="pauseBtn">⏸️ Pause</button>
+        <button id="themeBtn">🌙 Dark Mode</button>
+        <div class="speed-controls">
+            <h3>Planet Speed Controls</h3>
+            <div id="planetSpeedControls"></div>
+        </div>
+    </div>
+    <div id="planetInfo" class="planet-info">
+        <h3 id="planetName"></h3>
+        <div class="info-content">
+            <p><strong>Distance from Sun:</strong> <span id="planetDistance"></span></p>
+            <p><strong>Orbital Period:</strong> <span id="planetOrbit"></span></p>
+            <p><strong>Fun Fact:</strong> <span id="planetFact"></span></p>
+        </div>
+    </div>
+
+    <!-- Load Three.js and OrbitControls from CDN -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Load main.js after Three.js -->
+    <script src="main.js"></script>
+
+    <!-- Check if Three.js loaded successfully -->
+    <script>
+        window.addEventListener('load', function() {
+            if (typeof THREE === 'undefined') {
+                console.error('Three.js failed to load!');
+                alert('Error: Three.js library failed to load. Please check your internet connection and refresh the page.');
+            } else {
+                console.log('Three.js loaded successfully!');
+            }
+        });
+    </script>
+</body>
+</html> 
